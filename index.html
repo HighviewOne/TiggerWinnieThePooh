@@ -4,8 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A Tribute to Tigger</title>
+  <meta name="description" content="A loving tribute to Tigger, the bouncing tiger of the Hundred Acre Wood — made for my wonderful mom." />
+  <meta name="theme-color" content="#FFF0C0" />
+
+  <!-- Link previews (texts, chat apps, social) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A Tribute to Tigger" />
+  <meta property="og:description" content="The most wonderful thing in the Hundred Acre Wood — a loving tribute, made for my wonderful mom." />
+  <meta property="og:url" content="https://highviewone.github.io/TiggerWinnieThePooh/" />
+  <meta property="og:image" content="https://highviewone.github.io/TiggerWinnieThePooh/Tigger.jpg" />
+  <meta property="og:image:alt" content="Tigger bounding happily across an autumn meadow" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     /* ── Base & Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,10 +30,11 @@
       --cream:      #FFF8E7;
       --parchment:  #F2E4C4;
       --warm-gold:  #D4A017;
-      --amber:      #C47A00;
+      --amber:      #8A5600;
       --brown:      #7B4F21;
       --dark-brown: #4A2E0E;
       --orange:     #D4611A;
+      --orange-text:#A0440E; /* darker orange for small text (WCAG AA) */
       --stripe:     #2B1800;
       --text:       #3D2000;
     }
@@ -40,7 +57,7 @@
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
       pointer-events: none;
-      z-index: 0;
+      z-index: 100;
     }
 
     /* ── Stripe divider ── */
@@ -127,8 +144,14 @@
       padding: 70px 20px;
     }
 
-    section:nth-child(even) {
+    section:nth-of-type(odd) {
       background-color: var(--parchment);
+    }
+
+    /* Cards on cream sections need a lighter fill to stand out */
+    section:nth-of-type(even) .trait-card {
+      background: #FFFDF7;
+      box-shadow: 0 2px 8px rgba(100,50,0,0.06);
     }
 
     .section-inner {
@@ -151,7 +174,7 @@
       font-size: clamp(1.8rem, 5vw, 2.6rem);
       font-weight: 700;
       color: var(--dark-brown);
-      margin-bottom: 40px;
+      margin-bottom: 24px;
       padding-bottom: 14px;
       border-bottom: 2px solid var(--warm-gold);
     }
@@ -173,10 +196,6 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .quote-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(100,50,0,0.12);
-    }
 
     .quote-mark {
       font-family: 'Playfair Display', serif;
@@ -220,10 +239,6 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .trait-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(100,50,0,0.12);
-    }
 
     .trait-icon {
       font-size: 2.5rem;
@@ -235,7 +250,7 @@
       font-family: 'Playfair Display', serif;
       font-weight: 700;
       font-size: 1.1rem;
-      color: var(--orange);
+      color: var(--orange-text);
       margin-bottom: 8px;
     }
 
@@ -263,9 +278,17 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .fact-item:hover {
-      transform: translateX(6px);
-      box-shadow: 0 4px 16px rgba(100,50,0,0.1);
+    @media (hover: hover) {
+      .quote-card:hover,
+      .trait-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(100,50,0,0.12);
+      }
+
+      .fact-item:hover {
+        transform: translateX(6px);
+        box-shadow: 0 4px 16px rgba(100,50,0,0.1);
+      }
     }
 
     .fact-number {
@@ -285,7 +308,7 @@
     }
 
     .fact-text strong {
-      color: var(--orange);
+      color: var(--orange-text);
       font-family: 'Playfair Display', serif;
     }
 
@@ -341,6 +364,8 @@
       font-size: 1.2rem;
     }
 
+    .message-text p + p { margin-top: 1.4em; }
+
     .message-text::before { top: 14px; left: 18px; }
     .message-text::after  { bottom: 14px; right: 18px; }
 
@@ -363,16 +388,16 @@
       margin-bottom: 8px;
     }
 
-    footer p { opacity: 0.7; }
+    footer p:not(.footer-tigger) { opacity: 0.7; }
 
     /* ── Scroll reveal ── */
-    .reveal {
+    .js .reveal {
       opacity: 0;
       transform: translateY(30px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    .reveal.visible {
+    .js .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -385,123 +410,142 @@
       font-size: 1.3rem;
       letter-spacing: 12px;
       padding: 6px 0;
+      margin-bottom: 24px;
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      .js .reveal { opacity: 1; transform: none; }
+      .tigger-art, .message-heart { animation: none; }
+      body::before { display: none; }
     }
   </style>
 </head>
 <body>
 
   <!-- ── Top stripe ── -->
-  <div class="stripe-divider"></div>
+  <div class="stripe-divider" aria-hidden="true"></div>
 
   <!-- ── Hero ── -->
   <header class="hero">
-    <div class="hero-badge">A Loving Tribute</div>
+    <p class="hero-badge">A Loving Tribute</p>
     <h1 class="hero-title">Tigger</h1>
     <p class="hero-subtitle">The Most Wonderful Thing in the Hundred Acre Wood</p>
 
     <!-- Tigger photo -->
-    <img class="tigger-art" src="Tigger.jpg" alt="Tigger — the most wonderful thing!" />
+    <img class="tigger-art" src="Tigger.jpg" width="409" height="244"
+         alt="Tigger bounding happily across an autumn meadow, tail streaming behind him" />
 
     <p class="hero-tagline">
-      "The wonderful thing about Tiggers is I'm the only one!"
+      “Bouncy, trouncy, flouncy, pouncy — fun, fun, fun, fun, fun!”
     </p>
   </header>
 
-  <div class="stripe-divider"></div>
+  <div class="stripe-divider" aria-hidden="true"></div>
+
+  <main>
 
   <!-- ── Quotes ── -->
   <section>
     <div class="section-inner reveal">
       <div class="section-label">Words of Wisdom</div>
       <h2 class="section-title">His Most Beloved Quotes</h2>
-      <div class="paw-row">🐾 🐾 🐾 🐾 🐾</div>
-      <br/>
+      <div class="paw-row" aria-hidden="true">🐾 🐾 🐾 🐾 🐾</div>
       <div class="quotes-grid">
 
-        <div class="quote-card">
-          <span class="quote-mark">"</span>
-          <p class="quote-text">The wonderful thing about Tiggers is I'm the only one!</p>
-          <p class="quote-attr">— Tigger's Song</p>
-        </div>
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote class="quote-text">The wonderful thing about Tiggers is Tiggers are wonderful things!</blockquote>
+          <figcaption class="quote-attr">— Tigger’s Song</figcaption>
+        </figure>
 
-        <div class="quote-card">
-          <span class="quote-mark">"</span>
-          <p class="quote-text">TTFN — Ta-ta for now!</p>
-          <p class="quote-attr">— Tigger's Farewell</p>
-        </div>
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote class="quote-text">Their tops are made out of rubber, their bottoms are made out of springs!</blockquote>
+          <figcaption class="quote-attr">— Tigger’s Song</figcaption>
+        </figure>
 
-        <div class="quote-card">
-          <span class="quote-mark">"</span>
-          <p class="quote-text">Bouncing is what Tiggers do best!</p>
-          <p class="quote-attr">— Tigger to Pooh</p>
-        </div>
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote class="quote-text">But the most wonderful thing about Tiggers is I’m the only one!</blockquote>
+          <figcaption class="quote-attr">— Tigger’s Song</figcaption>
+        </figure>
 
-        <div class="quote-card">
-          <span class="quote-mark">"</span>
-          <p class="quote-text">Oh, boy! Oh, boy! Oh, boy! Oh, boy! Oh, boy!</p>
-          <p class="quote-attr">— Tigger's excitement</p>
-        </div>
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote class="quote-text">Tiggers don’t like honey.</blockquote>
+          <figcaption class="quote-attr">— Tigger, in <em>The House at Pooh Corner</em></figcaption>
+        </figure>
 
-        <div class="quote-card">
-          <span class="quote-mark">"</span>
-          <p class="quote-text">Name's Tigger. T-I-double-guh-er! That spells Tigger!</p>
-          <p class="quote-attr">— Tigger introducing himself</p>
-        </div>
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote class="quote-text">Bouncing is what Tiggers do best!</blockquote>
+          <figcaption class="quote-attr">— Tigger to Pooh</figcaption>
+        </figure>
 
-        <div class="quote-card">
-          <span class="quote-mark">"</span>
-          <p class="quote-text">Hoo-hoo-hoo-hoo! I can do anything!</p>
-          <p class="quote-attr">— Tigger's confidence</p>
-        </div>
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote class="quote-text">T-I-double-guh-er. That spells Tigger!</blockquote>
+          <figcaption class="quote-attr">— Tigger introducing himself</figcaption>
+        </figure>
 
       </div>
     </div>
   </section>
 
-  <div class="stripe-divider"></div>
+  <div class="stripe-divider" aria-hidden="true"></div>
 
   <!-- ── Traits ── -->
   <section>
     <div class="section-inner reveal">
       <div class="section-label">What Makes Him Special</div>
-      <h2 class="section-title">Tigger's Personality</h2>
-      <div class="paw-row">🐾 🐾 🐾 🐾 🐾</div>
-      <br/>
+      <h2 class="section-title">Tigger’s Personality</h2>
+      <div class="paw-row" aria-hidden="true">🐾 🐾 🐾 🐾 🐾</div>
       <div class="traits-grid">
 
         <div class="trait-card">
-          <span class="trait-icon">✨</span>
-          <div class="trait-name">Exuberant</div>
+          <span class="trait-icon" aria-hidden="true">✨</span>
+          <h3 class="trait-name">Exuberant</h3>
           <p class="trait-desc">Tigger approaches every single day with boundless energy and pure, unfiltered joy.</p>
         </div>
 
         <div class="trait-card">
-          <span class="trait-icon">🤗</span>
-          <div class="trait-name">Loving</div>
+          <span class="trait-icon" aria-hidden="true">🤗</span>
+          <h3 class="trait-name">Loving</h3>
           <p class="trait-desc">Beneath all that bouncing is one of the warmest, most affectionate hearts in the Hundred Acre Wood.</p>
         </div>
 
         <div class="trait-card">
-          <span class="trait-icon">🌟</span>
-          <div class="trait-name">Confident</div>
+          <span class="trait-icon" aria-hidden="true">🌟</span>
+          <h3 class="trait-name">Confident</h3>
           <p class="trait-desc">Tigger never doubts himself for long — he knows he is wonderful, and that spirit is infectious.</p>
         </div>
 
         <div class="trait-card">
-          <span class="trait-icon">🧡</span>
-          <div class="trait-name">Loyal</div>
+          <span class="trait-icon" aria-hidden="true">🧡</span>
+          <h3 class="trait-name">Loyal</h3>
           <p class="trait-desc">Once Tigger calls you a friend, he is your friend forever — through thick, thin, and every adventure between.</p>
         </div>
 
         <div class="trait-card">
-          <span class="trait-icon">🌿</span>
-          <div class="trait-name">Adventurous</div>
-          <p class="trait-desc">No tree is too tall, no path too unknown. Tigger dives headfirst into life's every possibility.</p>
+          <span class="trait-icon" aria-hidden="true">🌿</span>
+          <h3 class="trait-name">Adventurous</h3>
+          <p class="trait-desc">No tree is too tall, no path too unknown. Tigger dives headfirst into life’s every possibility.</p>
         </div>
 
         <div class="trait-card">
-          <span class="trait-icon">😄</span>
-          <div class="trait-name">Joyful</div>
+          <span class="trait-icon" aria-hidden="true">😄</span>
+          <h3 class="trait-name">Joyful</h3>
           <p class="trait-desc">His laugh, his bounce, his "Hoo-hoo-hoo!" — Tigger turns even ordinary moments into something magical.</p>
         </div>
 
@@ -509,21 +553,20 @@
     </div>
   </section>
 
-  <div class="stripe-divider"></div>
+  <div class="stripe-divider" aria-hidden="true"></div>
 
   <!-- ── Fun Facts ── -->
   <section>
     <div class="section-inner reveal">
       <div class="section-label">Did You Know?</div>
       <h2 class="section-title">Fun Facts About Tigger</h2>
-      <div class="paw-row">🐾 🐾 🐾 🐾 🐾</div>
-      <br/>
+      <div class="paw-row" aria-hidden="true">🐾 🐾 🐾 🐾 🐾</div>
       <div class="facts-list">
 
         <div class="fact-item">
           <span class="fact-number">01</span>
           <p class="fact-text">
-            <strong>Tigger's literary debut</strong> was in A.A. Milne's <em>The House at Pooh Corner</em>, published in 1928 — making him nearly a century old and still bouncing strong.
+            <strong>Tigger’s literary debut</strong> was in A. A. Milne’s <em>The House at Pooh Corner</em>, published in 1928 — and he’s been bouncing strong ever since.
           </p>
         </div>
 
@@ -537,28 +580,28 @@
         <div class="fact-item">
           <span class="fact-number">03</span>
           <p class="fact-text">
-            <strong>His tail is his spring.</strong> Tigger's bouncing comes from his magnificent, springy tail — he calls it his "most tiggerly" feature.
+            <strong>He’s built for bouncing.</strong> According to his famous song, a Tigger’s top is made out of rubber and his bottom is made out of springs — which explains an awful lot.
           </p>
         </div>
 
         <div class="fact-item">
           <span class="fact-number">04</span>
           <p class="fact-text">
-            <strong>Inspired by a real toy.</strong> Tigger was based on one of Christopher Robin Milne's stuffed animals, brought to life by his father A.A. Milne's extraordinary imagination.
+            <strong>Inspired by a real toy.</strong> Tigger was based on one of Christopher Robin Milne’s stuffed animals, brought to life by his father A. A. Milne’s extraordinary imagination. The original toy now lives at the New York Public Library.
           </p>
         </div>
 
         <div class="fact-item">
           <span class="fact-number">05</span>
           <p class="fact-text">
-            <strong>A picky eater at first.</strong> In his debut story, Tigger tried Pooh's honey, Piglet's haycorns, and Eeyore's thistles before discovering his true favorite: Extract of Malt.
+            <strong>A picky eater at first.</strong> In his debut story, Tigger tried Pooh’s honey, Piglet’s haycorns, and Eeyore’s thistles before discovering his true favorite: Extract of Malt.
           </p>
         </div>
 
         <div class="fact-item">
           <span class="fact-number">06</span>
           <p class="fact-text">
-            <strong>A voice for generations.</strong> The legendary Paul Winchell voiced Tigger for Disney for over 30 years, creating the iconic "Hoo-hoo-hoo-hoo!" that fans everywhere still love.
+            <strong>A voice for generations.</strong> The legendary Paul Winchell voiced Tigger for Disney from 1968 to 1999, creating the iconic “Hoo-hoo-hoo-hoo!” that fans everywhere still love. Jim Cummings has carried on the bounce since <em>The Tigger Movie</em> in 2000.
           </p>
         </div>
 
@@ -566,45 +609,60 @@
     </div>
   </section>
 
-  <div class="stripe-divider"></div>
+  <div class="stripe-divider" aria-hidden="true"></div>
 
   <!-- ── Personal Message ── -->
   <section class="message-section">
     <div class="section-inner reveal">
       <div class="message-card">
-        <div class="message-heart">🧡</div>
+        <div class="message-heart" aria-hidden="true">🧡</div>
         <h2 class="message-title">For My Wonderful Mom</h2>
         <div class="message-text">
-          For my wonderful mom — because you've always bounced through life with joy,
-          warmth, and an infectious spirit that lights up every room, just like Tigger.
-          You've shown me that the most wonderful thing in the world is a heart full of love —
-          and yours has always been the fullest.
-          <br/><br/>
-          I love you more than all the bounces in the Hundred Acre Wood.
+          <p>
+            For my wonderful mom — because you’ve always bounced through life with joy,
+            warmth, and an infectious spirit that lights up every room, just like Tigger.
+            You’ve shown me that the most wonderful thing in the world is a heart full of love —
+            and yours has always been the fullest.
+          </p>
+          <p>I love you more than all the bounces in the Hundred Acre Wood.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="stripe-divider"></div>
+  </main>
+
+  <div class="stripe-divider" aria-hidden="true"></div>
 
   <!-- ── Footer ── -->
   <footer>
-    <div class="footer-tigger">"The wonderful thing about Tiggers is I'm the only one!" 🐯</div>
+    <p class="footer-tigger">“TTFN — ta-ta for now!” <span aria-hidden="true">🐯</span></p>
     <p>Made with love &amp; a whole lot of bouncing &nbsp;·&nbsp; A tribute to the most wonderful character in the Hundred Acre Wood</p>
   </footer>
 
   <script>
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
+    // Scroll reveal (falls back to showing everything if unsupported)
+    const reveals = document.querySelectorAll('.reveal');
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('visible'));
+    }
+
+    // Show everything before printing, even sections not yet scrolled to
+    window.addEventListener('beforeprint', () => {
+      reveals.forEach(el => el.classList.add('visible'));
+    });
   </script>
 
 </body>
